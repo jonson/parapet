@@ -4,11 +4,11 @@
 
 ## Restore stock firmware
 
-On this camera’s original backup card, **replace `upg.bin.enc` at the card root** with the [Restore to stock package](defender-go-2k-downloads.md#restore-to-stock). Leave the backup folders untouched.
+Extract the [Restore to Stock ZIP](defender-go-2k-downloads.md#restore-to-stock). On this camera’s original backup card, **replace `upg.bin.enc` at the card root** with the file from the ZIP. Leave the backup folders untouched.
 
 **Experimental.** Restore erases Parapet settings. Keep the camera blocked from the internet.
 
-1. Verify the file’s checksum. Move any old `parapet-install/result.txt` off the card.
+1. Verify the file against the checksum inside the ZIP. Move any old `parapet-install/result.txt` off the card.
 2. With power off, insert the card. Hold [reset](../assets/defender-go-2k-reset.jpg) while powering on and through startup. There’s no release flash.
 3. Wait for the blue light to go off, then stay on. **Timing and lights are unverified.** If unsure, keep power connected.
 4. Once finished, unplug and remove the card. Check `parapet-install/result.txt` against the latest restore in `log.txt`. Only boot without the card after **`OK` or `ALREADY`**.

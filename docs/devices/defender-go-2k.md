@@ -47,7 +47,7 @@ Download [`upg.bin.enc.md5`](defender-go-2k-downloads.md#microsd-installer) and 
 - **Rapid flashes return** as the camera restarts.
 - **Two short flashes followed by a pause** mean the [setup network](#connect-to-wi-fi) is ready.
 
-**Four red corner lights flashing together, one second on and one second off, mean installation stopped.** This differs from the blue setup flashes and steady night lighting. Once the red pattern repeats, unplug the camera and remove the card. Keep every backup folder intact. Check the latest result and log as described below.
+If installation stops, the four red corner lights should flash together, one second on and one second off. **This pattern has only been checked in simulation.** Keep power connected while the camera may still be writing. See installation troubleshooting below.
 
 <details markdown="1" id="installation-troubleshooting">
 <summary>Installation troubleshooting</summary>

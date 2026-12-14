@@ -25,11 +25,11 @@ Add each article to `PAGES` and list it in `GUIDES` in [build.py](build.py). Eac
 
 ## Firmware releases
 
-Keep “First release pending” until the artifacts are available. Use the exact dashboard name, for example `26.12.0`, with the actual release date (YYYY-MM-DD), generation, source revision, compatible base and eligible installed generations. Distinguish snapshots by generation and revision. Only the Git tag carries the leading `v`.
+Publish and verify the release assets before updating [GO 2K Downloads](../docs/devices/defender-go-2k-downloads.md). Use the exact dashboard name, for example `26.12.0-rc1`, with the release date (YYYY-MM-DD), generation, source revision, compatible base and eligible installed generations. Label prereleases clearly. Only the Git tag carries the leading `v`.
 
-In [GO 2K Downloads](../docs/devices/defender-go-2k-downloads.md), replace “First release pending” with the version and date. Link both filenames and their checksum files to the versioned release assets. For example, use `https://github.com/OWNER/parapet/releases/download/v26.12.0/application.ota` and the same tagged path for `upg.bin.enc`, `upg.bin.enc.md5` and `SHA256SUMS`. Never overwrite an existing asset. Keep binaries outside the Pages artifact.
+Link directly to the installer, OTA update, separate restore ZIP, checksums, signature, public key and notices under the release tag. For example, use `https://github.com/jonson/parapet/releases/download/v26.12.0-rc1/application.ota`. Never overwrite an existing asset. Keep binaries outside the Pages artifact.
 
-For subsequent releases, move the outgoing version and its links to the top of **Previous releases**. Keep the **microSD installer** and **OTA update** headings on the latest release so the guides link to the correct files.
+Move the outgoing version and its links to the top of **Previous releases**. Keep the **microSD installer**, **OTA update** and **Restore to stock** headings on the latest release so the guides link to the correct files.
 
 ## Pages deployment
 
