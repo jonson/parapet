@@ -1,0 +1,15 @@
+/firmware/out/
+.zig-cache/
+zig-out/
+__pycache__/
+*.py[cod]
+*.o
+*.sqfs
+*.ota
+*.bin
+*.enc
+*.pcap*
+*.pem
+.env
+/_site/
+/.venv/

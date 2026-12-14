@@ -1,0 +1,4 @@
+Markdown==3.8.2
+beautifulsoup4==4.13.4
+soupsieve==4.1.5
+typing_extensions==4.16.0

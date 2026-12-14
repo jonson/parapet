@@ -1,0 +1,10 @@
+# Files under /rom/parapet/ after setup. Keep this directory private.
+#   camera.conf                NAME=parapet-xxxx  TIMEZONE=America/New_York  NTP=198.51.100.1
+#   dashboard.conf             DAYNIGHT=auto  DNSENS=normal  IRLED=auto  NIGHTPICTURE=mono  ORIENTATION=normal  FLICKER=60hz  LED=off  SSHPW=off
+#   network.conf               MODE=dhcp  (optional static IPv4 + opt-in NETWATCH=off)
+#   stream.conf                FLAGS=253367 (parapet-replay flags; optional, 253367 is the default)
+#   wpa_supplicant.conf        0600, derived WPA2 PSK (no plaintext passphrase)
+#   password                   0600, SHADOW=$6$... + RTSP_USER, RTSP_REALM, RTSP_HA1, RTSP_PASS
+#   dropbear_ed25519_host_key  0600, generated at provisioning or first setup
+#   authorized_keys            0600, ssh-ed25519 public keys
+#   random-seed                0600, 32 bytes; parapet-seedrng credits it and replaces it on every boot

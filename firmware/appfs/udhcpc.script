@@ -1,0 +1,36 @@
+#!/bin/sh
+# Client leases on the station interface. DHCP option 3 lists IPv4 routers in preference order.
+[ "$interface" = wlan0 ] || exit 1
+write_dns() {
+    # /etc lives in RAM. Replace the list in one rename so lookups see a complete lease.
+    conf=${RESOLV_CONF:-/etc/resolv.conf}
+    for server do
+        printf 'nameserver %s\n' "$server" || return 1
+    done > "$conf.new.$$" && mv -f "$conf.new.$$" "$conf"
+}
+case "$1" in
+    deconfig)
+        ifconfig wlan0 0.0.0.0 || exit 1
+        write_dns ;;
+    bound|renew)
+        [ -n "$ip" ] && [ -n "$subnet" ] || exit 1
+        ifconfig wlan0 "$ip" netmask "$subnet" || exit 1
+        write_dns ${dns:-} || exit 1
+        # Leave an unchanged default route in place across renewals. Only manage
+        # wlan0 defaults; the kernel installs the connected route with the address.
+        table=$(route -n) || exit 1
+        installed=$(echo "$table" | awk '$1=="0.0.0.0" && $3=="0.0.0.0" && $8=="wlan0" {print $2}')
+        set -- $installed
+        previous="$*"
+        set -- ${router:-}
+        [ "$previous" != "$*" ] || exit 0
+        for gw in $installed; do
+            route del default dev wlan0 || exit 1
+        done
+        metric=1
+        for gw do
+            route add default gw "$gw" metric "$metric" dev wlan0 || exit 1
+            metric=$((metric + 1))
+        done
+        ;;
+esac

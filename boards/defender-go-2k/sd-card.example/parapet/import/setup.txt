@@ -1,0 +1,12 @@
+# Parapet one-shot setup from a microSD card. Copy the parapet/ folder to a FAT32 or exFAT card, fill in
+# the values, put the card in a camera that is not set up yet (new, or after a factory reset) and power it on.
+# The camera checks these like the setup page, joins the Wi-Fi, stores the settings and then deletes this file
+# from the card (parapet/import/ becomes parapet/import.done/ with result.txt). If something is wrong it writes
+# parapet/import-result.txt instead and opens its setup hotspot, showing the reason there too.
+# One SETTING=value per line; everything after the = is the value (spaces included, no quotes).
+WIFI_NAME=Example Home Wi-Fi
+WIFI_PASSWORD=example-wifi-password
+CAMERA_PASSWORD=example-camera-password
+# optional:
+CAMERA_NAME=porch
+TIMEZONE=Europe/London

@@ -1,0 +1,6 @@
+/* Empty driver records for the native ioctl mock. No captured device data. */
+#define PARAPET_FIXTURE 1
+#define ZERO_WORD "00000000"
+#define ZERO_BLOCK ZERO_WORD ZERO_WORD ZERO_WORD ZERO_WORD ZERO_WORD ZERO_WORD
+static const char ATTR_HEX[] = ZERO_BLOCK ZERO_BLOCK ZERO_BLOCK ZERO_BLOCK ZERO_BLOCK;
+static const char RC_HEX[] = ZERO_BLOCK ZERO_BLOCK ZERO_BLOCK ZERO_BLOCK ZERO_WORD ZERO_WORD ZERO_WORD;

@@ -1,0 +1,90 @@
+/* Parapet — Swiss Utility design tokens
+ * Pure monochrome chrome + brand mark; color reserved strictly for semantic status.
+ * Dark mode is default. Light mode activates via [data-mode="light"] or OS preference
+ * when no manual override is set (data-mode omitted or "auto").
+ */
+
+:root {
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Geometry */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-pill: 999px;
+
+  /* Dark palette (default) */
+  --bg: #0A0A0B;
+  --surface: #131316;
+  --surface-2: #1C1C21;
+  --border: #28282F;
+  --border-strong: #3E3E48;
+  --text: #FAFAFA;
+  --text-muted: #8E8E99;
+  --primary: #FAFAFA;
+  --primary-hover: #E4E4E7;
+  --primary-fg: #09090B;
+  --code-bg: #0E0E11;
+
+  /* Semantic status (never used for decorative chrome or the brand logo) */
+  --ok: #10B981;
+  --ok-soft: rgba(16, 185, 129, 0.14);
+  --ir: #C084FC;
+  --ir-soft: rgba(192, 132, 252, 0.14);
+  --warn: #F59E0B;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #F43F5E;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+}
+
+/* Explicit light override */
+:root[data-mode="light"] {
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-2: #F3F3F5;
+  --border: #E2E2E7;
+  --border-strong: #C5C5CE;
+  --text: #09090B;
+  --text-muted: #62626E;
+  --primary: #141417;
+  --primary-hover: #27272C;
+  --primary-fg: #FAFAFA;
+  --code-bg: #F4F4F6;
+
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.11);
+  --ir: #7E22CE;
+  --ir-soft: rgba(126, 34, 206, 0.10);
+  --warn: #D97706;
+  --warn-soft: rgba(217, 119, 6, 0.11);
+  --danger: #E11D48;
+  --danger-soft: rgba(225, 29, 72, 0.10);
+}
+
+/* Follow OS light preference unless the user explicitly forced dark mode */
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode="dark"]) {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-2: #F3F3F5;
+    --border: #E2E2E7;
+    --border-strong: #C5C5CE;
+    --text: #09090B;
+    --text-muted: #62626E;
+    --primary: #141417;
+    --primary-hover: #27272C;
+    --primary-fg: #FAFAFA;
+    --code-bg: #F4F4F6;
+
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.11);
+    --ir: #7E22CE;
+    --ir-soft: rgba(126, 34, 206, 0.10);
+    --warn: #D97706;
+    --warn-soft: rgba(217, 119, 6, 0.11);
+    --danger: #E11D48;
+    --danger-soft: rgba(225, 29, 72, 0.10);
+  }
+}

@@ -1,0 +1,28 @@
+name: Portable checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: debian:13
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        suite: [host, arm]
+    steps:
+      - name: Install host dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git build-essential libcrypt-dev file procps python3 python3-venv chromium fonts-liberation ffmpeg openssl openssh-client qemu-user-static
+          python3 -m venv /tmp/toolchain
+          /tmp/toolchain/bin/pip install ziglang==0.15.2
+          /tmp/toolchain/bin/python -c 'from pathlib import Path; import ziglang; print(Path(ziglang.__file__).parent)' >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cross-compile board media
+        if: matrix.suite == 'arm'
+        run: sh tools/build/build-media.sh
+      - name: Compile and test
+        run: sh tools/build/build-tools.sh ${{ matrix.suite }}

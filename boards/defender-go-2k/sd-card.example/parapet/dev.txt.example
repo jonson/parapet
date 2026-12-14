@@ -1,0 +1,7 @@
+# Parapet developer overrides from a microSD card, for development. Rename to dev.txt to use. Read at every
+# boot while the card is in, never stored on the camera; the dashboard shows a banner while any is active.
+# Only these four; anything else is ignored:
+SETUP=force
+STACK=off
+WATCHDOG=off
+FLAGS=253367
