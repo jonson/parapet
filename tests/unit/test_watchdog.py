@@ -67,6 +67,13 @@ def parse_kv(p):
     return out
 
 
+def publish_status(path, contents):
+    # Like streamd and replay, never let the watchdog read a truncated status file.
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(contents)
+    tmp.replace(path)
+
+
 def make_hook(td):
     hook = td / "hook.sh"
     hook.write_text(f"""#!/bin/sh
@@ -96,7 +103,7 @@ def main():
         rom.mkdir(); run.mkdir()
         hook = make_hook(td)
         (rom / "dashboard.conf").write_text("LED=on\n")
-        (run / "streamd.status").write_text("encoder=running\nfps=15.0\n")
+        publish_status(run / "streamd.status", "encoder=running\nfps=15.0\n")
         frame = [100]
         stop_bg = threading.Event()
         freeze_frame = [False]
@@ -105,8 +112,8 @@ def main():
             while not stop_bg.is_set():
                 if not freeze_frame[0]:
                     frame[0] += 15
-                    (run / "replay.status").write_text(f"DAYNIGHT=day\nFRAME={frame[0]}\n")
-                (run / "streamd.status").write_text("encoder=running\nfps=15.0\n")
+                    publish_status(run / "replay.status", f"DAYNIGHT=day\nFRAME={frame[0]}\n")
+                publish_status(run / "streamd.status", "encoder=running\nfps=15.0\n")
                 time.sleep(0.4)
 
         bg = threading.Thread(target=pump_files, daemon=True)
